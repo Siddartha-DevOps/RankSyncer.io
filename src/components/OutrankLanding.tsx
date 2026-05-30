@@ -48,6 +48,60 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
   const [competitorProgress, setCompetitorProgress] = useState(0);
   const [showSampleArticle, setShowSampleArticle] = useState(false);
 
+  // Active Writing Examples preset selection state
+  const [selectedExampleId, setSelectedExampleId] = useState('tech');
+
+  const writingPresets = [
+    {
+      id: "tech",
+      title: "How to Automate Web App Testing with Cypress and GitHub Actions Guides",
+      niche: "SaaS & Tech Niche",
+      score: 98,
+      wordCount: 1840,
+      headings: [
+        "Introduction to Modern Front-End E2E Testing",
+        "Why Cypress Wins Over Legacy Selenium Architectures",
+        "Setting Up Your First GitHub Actions Automated Script",
+        "Tackling State Fluctuations & Database Seed Gaps",
+        "Key Assertions to Secure Production Build Confidence"
+      ],
+      snippet: "To achieve stable, zero-flakiness web app automation, modern developers are discarding legacy overhead in favor of local-execution architectures. While Selenium pioneered end-to-end simulation, Cypress delivers atomic test speed within real browser runtimes. Integrating these procedures into modern CI/CD pipelines ensures that regression events are captured on every master branch push, raising shipping velocities across team pipelines programmatically.",
+      imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id: "ecommerce",
+      title: "The 10 Best Organic Cotton Loungewear Brands of 2026",
+      niche: "E-Commerce Niche",
+      score: 99,
+      wordCount: 2240,
+      headings: [
+        "The Rise of Sustainable Everyday Loungewear",
+        "What Makes Organic Cotton GOTS-Certified?",
+        "Top Picks for Hypoallergenic Recycled Pullovers",
+        "Price vs. Longevity: Choosing Durable Comfy Wear",
+        "Washing & Product Care Guidelines for Heavy Knits"
+      ],
+      snippet: "In 2026, sustainable comfort is no longer an alternative—it is the baseline. As consumers look beyond fast fashion, GOTS-certified organic cotton leads as the cleanest thread for skin-friendly loungewear. Buying hypoallergenic, chemical-free pieces protects sensitive skin while ensuring long-term apparel durability. Our top recommendations focus on carbon-neutral stitching, zero synthetic dye runoff, and ethically verified workers.",
+      imageUrl: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id: "local",
+      title: "A Modern Guide to Local SEO for Seattle Dental Practices",
+      niche: "Local Service Niche",
+      score: 97,
+      wordCount: 1560,
+      headings: [
+        "Why Seattle Dentists Fail to Claim Page 1 Positions",
+        "Optimizing Your Google Maps Citation Coordinates",
+        "Leveraging Structured Local Schema Markup Code",
+        "Gathering Genuine Patient Testimonials and Reviews",
+        "Targeting Long-Tail Neighborhood Search Intent Phrases"
+      ],
+      snippet: "Seattle's dental market is highly competitive, meaning typical agency sites get buried behind major aggregator lists. To bypass aggregators, dentists must implement high-density Local Schema Markups to indicate local patient relevance directly to search crawlers. Cultivating verified service records within close proximity zones ensures high Google Maps ranking, sending consistent premium local patient phone calls.",
+      imageUrl: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=600&auto=format&fit=crop"
+    }
+  ];
+
   // Auto-scroller or simulator state
   const [activeNicheTab, setActiveNicheTab] = useState<'saas' | 'vegan' | 'solopreneur'>('saas');
 
@@ -141,23 +195,20 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
             <a href="#how-it-works" className="hover:text-emerald-600 transition-colors">How It Works</a>
-            <a href="#features" className="hover:text-emerald-600 transition-colors">Features</a>
+            <a href="#writing-examples" className="hover:text-emerald-600 transition-colors">Writing Examples</a>
             <button 
-              onClick={onIntegrationsClick} 
-              className="hover:text-emerald-600 transition-colors cursor-pointer text-left bg-transparent border-none font-semibold text-sm text-slate-600"
+              onClick={() => onIntegrationsClick ? onIntegrationsClick() : null}
+              className="hover:text-emerald-600 transition-colors cursor-pointer text-left bg-transparent border-none font-semibold text-sm text-slate-600 outline-none font-sans"
             >
               Integrations
             </button>
-            <a href="#playground" className="hover:text-emerald-600 transition-colors">AI Playground</a>
             <button 
               onClick={() => onPricingClick ? onPricingClick() : document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })} 
-              className="hover:text-emerald-600 transition-colors cursor-pointer text-left bg-transparent border-none font-semibold text-sm text-slate-600"
+              className="hover:text-emerald-600 transition-colors cursor-pointer text-left bg-transparent border-none font-semibold text-sm text-slate-600 outline-none"
             >
               Pricing
             </button>
-            <button onClick={onLaunchApp} className="hover:text-emerald-600 transition-colors text-slate-650 cursor-pointer">
-              Control Panel ({projectsCount} site{projectsCount !== 1 ? 's' : ''})
-            </button>
+            <a href="#blog" className="hover:text-emerald-600 transition-colors font-semibold text-sm">Blog</a>
           </nav>
 
           {/* Action CTAs */}
@@ -375,10 +426,10 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
               </button>
               
               <a 
-                href="#playground"
+                href="#writing-examples"
                 className="w-full sm:w-auto px-6 py-4 text-slate-700 hover:text-emerald-700 font-bold text-sm bg-slate-200/50 hover:bg-slate-200/80 rounded-2xl transition-all cursor-pointer text-center"
               >
-                Run Free SEO Audit
+                Explore Writing Examples
               </a>
             </div>
 
@@ -518,101 +569,249 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
         </div>
       )}
 
-      {/* INTERACTIVE PLAYGROUND SECTION */}
-      <section id="playground" className="py-20 bg-white border-y border-emerald-100/40 relative z-10 scroll-mt-10">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+      {/* INTERACTIVE WRITING EXAMPLES SECTION (SCROLL TARGET) */}
+      <section id="writing-examples" className="py-20 bg-white border-y border-emerald-100/40 relative z-10 scroll-mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-xl mx-auto space-y-3 mb-10">
+          <div className="text-center max-w-xl mx-auto space-y-3 mb-12">
             <span className="text-[10px] text-emerald-600 uppercase font-black tracking-widest bg-emerald-50 p-1.5 px-3 rounded-full">
-              Try It Out Right Now
+              Production Integrity
             </span>
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight leading-snug">
-              Instant AI Keyword Analysis Playground
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-snug">
+              Autonomous Writing Examples
             </h2>
-            <p className="text-xs text-slate-500 font-medium">
-              Enter any keyword niche you want to generate content for, and see how our crawler identifies structural backlink density gaps!
+            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+              Explore actual publication results across target business niches. We produce human-grade copy optimized with strict semantic density standards.
             </p>
           </div>
 
-          <form onSubmit={handlePlaygroundGenerate} className="bg-[#faf8f9] p-4 rounded-3xl border border-slate-150 shadow-sm flex flex-col md:flex-row gap-3 items-center max-w-2xl mx-auto mb-8">
-            <div className="relative flex-1 w-full">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
-              <input 
-                type="text" 
-                required
-                placeholder="e.g. scale micro saas backlinks" 
-                className="w-full bg-white text-slate-800 rounded-2xl border border-slate-200 pl-11 pr-4 py-3 text-sm focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-bold"
-                value={playgroundKeyword}
-                onChange={(e) => setPlaygroundKeyword(e.target.value)}
-              />
+          {/* Interactive Niche Selectors */}
+          <div className="flex justify-center space-x-2.5 mb-10">
+            {writingPresets.map((preset) => (
+              <button
+                key={preset.id}
+                onClick={() => setSelectedExampleId(preset.id)}
+                className={`px-5 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer outline-none ${
+                  selectedExampleId === preset.id
+                    ? 'bg-slate-900 text-white shadow-sm hover:bg-slate-850'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                }`}
+              >
+                {preset.niche}
+              </button>
+            ))}
+          </div>
+
+          {/* Interactive Showcase Workspace Grid */}
+          {(() => {
+            const currentExample = writingPresets.find(p => p.id === selectedExampleId) || writingPresets[0];
+            return (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16 animate-fade-in">
+                
+                {/* Column 1: Document Parameters & Heading Outline Structure */}
+                <div className="lg:col-span-5 bg-[#faf8f9] p-6 rounded-3xl border border-slate-150 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[9px] font-bold text-slate-400 font-mono uppercase tracking-widest">Article Architecture</span>
+                    <h3 className="text-lg font-black text-slate-900 mt-1 mb-4 leading-tight">{currentExample.title}</h3>
+                    
+                    <div className="grid grid-cols-2 gap-3.5 mb-6">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-3xs">
+                        <span className="text-[9px] text-slate-400 font-mono block">Estimated Wordcount</span>
+                        <span className="text-sm font-black text-slate-800">{currentExample.wordCount} words</span>
+                      </div>
+                      <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-3xs">
+                        <span className="text-[9px] text-slate-400 font-mono block">Structure Integrity</span>
+                        <span className="text-sm font-black text-emerald-600">✓ Fully Connected</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <span className="text-[10px] font-black tracking-wider text-slate-400 uppercase block">Outlined Heading Tag Map:</span>
+                      <div className="space-y-2 border-l-2 border-emerald-500/35 pl-3.5">
+                        {currentExample.headings.map((heading, hIdx) => (
+                          <div key={hIdx} className="text-xs">
+                            <span className="text-[9px] text-emerald-600 font-mono font-black pr-1.5 uppercase">H{hIdx === 0 ? '1' : hIdx === 1 ? '2' : '3'} :</span>
+                            <span className="text-slate-700 font-semibold">{heading}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 font-mono text-[10px] text-slate-400 flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <span>Generated and verified in 12.4s by AI engine</span>
+                  </div>
+                </div>
+
+                {/* Column 2: Live HTML Content Reading Simulation Frame */}
+                <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-150 flex flex-col justify-between relative overflow-hidden shadow-xs">
+                  
+                  {/* Floating SEO Optimize Score Ring */}
+                  <div className="absolute top-6 right-6 flex items-center gap-2.5 bg-emerald-50 border border-emerald-100/60 p-2.5 px-3.5 rounded-2xl shadow-3xs">
+                    <div className="relative h-9 w-9 flex items-center justify-center font-black text-xs text-emerald-800">
+                      <svg className="absolute inset-0 h-full w-full transform -rotate-90">
+                        <circle cx="18" cy="18" r="14" className="stroke-emerald-105 stroke-slate-100 fill-none" strokeWidth="3" />
+                        <circle 
+                          cx="18" 
+                          cy="18" 
+                          r="14" 
+                          className="stroke-emerald-500 fill-none" 
+                          strokeWidth="3" 
+                          strokeDasharray={2 * Math.PI * 14}
+                          strokeDashoffset={2 * Math.PI * 14 * (1 - currentExample.score / 100)}
+                        />
+                      </svg>
+                      {currentExample.score}
+                    </div>
+                    <div className="text-left font-mono text-[9px]">
+                      <span className="text-emerald-700 font-extrabold uppercase block leading-none">SEO SCORE</span>
+                      <span className="text-slate-400 block mt-0.5">Rank Ready</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 max-w-xl">
+                    <span className="text-[9px] font-bold text-emerald-600 font-mono uppercase bg-emerald-50 px-2 py-1 rounded">Live Publication Draft</span>
+                    
+                    <div className="pt-2 text-left">
+                      <h1 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight mb-2 font-sans">
+                        {currentExample.title}
+                      </h1>
+                      <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono mb-4">
+                        <span>Category: {currentExample.niche}</span>
+                        <span>•</span>
+                        <span>Author: Autopilot Editorial Team</span>
+                      </div>
+
+                      {/* Mock Image generated inside post */}
+                      <div className="mb-4 rounded-2xl overflow-hidden border border-slate-200">
+                        <img 
+                          src={currentExample.imageUrl} 
+                          alt="Organic structure example" 
+                          className="w-full h-44 object-cover hover:scale-101 transition-all duration-500" 
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
+
+                      {/* Snippet with styled in-context highlights & dotted lines to represent internal linking auto links */}
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                        {currentExample.snippet}
+                      </p>
+
+                      <div className="mt-4 p-3 bg-[#faf8f9]/80 rounded-xl border border-dashed border-emerald-300/40 text-[11px] text-slate-500 leading-relaxed font-medium">
+                        <strong>Link Injection Node Rule matched:</strong> Autopilot automatically highlighted key phrases and embedded contextual anchor tags back to high ranking authority hubs to distribute page rank organically.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs w-full">
+                    <span className="text-slate-400 font-mono text-[10px]">CMS Target: Outrank Sync Pipeline</span>
+                    <button
+                      type="button"
+                      onClick={onLaunchApp}
+                      className="px-5 py-2.5 bg-slate-900 hover:bg-emerald-600 text-white font-extrabold text-xs rounded-xl transition-all cursor-pointer"
+                    >
+                      Draft Full Article inside Platform &rarr;
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            );
+          })()}
+
+          {/* AI Writer Sandbox Sub-Block */}
+          <div className="bg-[#faf8f9] rounded-3xl p-6 md:p-8 border border-slate-150 max-w-4xl mx-auto">
+            <div className="max-w-xl mx-auto text-center space-y-2 mb-6">
+              <h4 className="text-sm font-black text-slate-800 uppercase tracking-widest flex items-center justify-center gap-1.5">
+                <Sparkles className="h-4 w-4 text-emerald-500" /> AI Strategy Sandbox
+              </h4>
+              <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                Want to test another concept? Enter any specific phrase or target niche keyword underneath. Our background daemon will mock-crawler analyze SERP headings and output a draft framework instantly!
+              </p>
             </div>
-            <button 
-              type="submit"
-              disabled={playgroundLoading}
-              className="w-full md:w-auto px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-xs rounded-2xl transition-all cursor-pointer shadow-md shadow-emerald-500/15"
-            >
-              {playgroundLoading ? 'Crawling SERP...' : 'Generate AI SEO Brief'}
-            </button>
-          </form>
 
-          {/* Render playground output card */}
-          {playgroundLoading && (
-            <div className="p-8 bg-[#faf8f9]/50 rounded-3xl border border-dashed border-emerald-200/60 max-w-2xl mx-auto flex flex-col items-center justify-center space-y-3">
-              <RefreshCw className="h-8 w-8 text-emerald-500 animate-spin" />
-              <div className="text-center font-bold">
-                <p className="text-xs text-slate-800">Booting Headless SERP Scraping proxy...</p>
-                <p className="text-[10px] text-slate-400 mt-1">Analyzing competitor heading structures & meta tag densities</p>
+            <form onSubmit={handlePlaygroundGenerate} className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center max-w-2xl mx-auto mb-6">
+              <div className="relative flex-1 w-full">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input 
+                  type="text" 
+                  required
+                  placeholder="e.g. scale micro saas backlinks" 
+                  className="w-full bg-white text-slate-850 rounded-xl pr-4 pl-10 py-2.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-bold"
+                  value={playgroundKeyword}
+                  onChange={(e) => setPlaygroundKeyword(e.target.value)}
+                />
               </div>
-            </div>
-          )}
+              <button 
+                type="submit"
+                disabled={playgroundLoading}
+                className="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[11px] rounded-xl transition-all cursor-pointer shadow-sm shadow-emerald-500/10"
+              >
+                {playgroundLoading ? 'Crawling Niche...' : 'Build Instant Outline'}
+              </button>
+            </form>
 
-          {playgroundResult && (
-            <div className="p-6 bg-[#faf8f9] rounded-3xl border border-emerald-100 text-left max-w-2xl mx-auto shadow-sm space-y-4 animate-fade-in">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-150 gap-2">
-                <div>
-                  <span className="text-[10px] font-mono text-slate-400">Target Keyword Concept</span>
-                  <h4 className="font-extrabold text-slate-900 text-sm">"{playgroundResult.keyword}"</h4>
-                </div>
-                <div className="bg-emerald-50 border border-emerald-100 text-emerald-800 px-3 py-1 rounded-xl text-xs font-black self-start">
-                  Seo potential: {playgroundResult.seoPotential}%
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3.5">
-                <div className="bg-white p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-mono">Monthly Volume</span>
-                  <p className="text-base font-black text-emerald-800 mt-0.5">{playgroundResult.volume} queries</p>
-                </div>
-                <div className="bg-white p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-mono">KD Difficulty</span>
-                  <p className="text-base font-black text-rose-600 mt-0.5">{playgroundResult.difficulty} / 100</p>
+            {/* Sandbox Loader */}
+            {playgroundLoading && (
+              <div className="p-6 bg-white rounded-2xl border border-dashed border-emerald-250 border-emerald-200/60 max-w-2xl mx-auto flex flex-col items-center justify-center space-y-3">
+                <RefreshCw className="h-6 w-6 text-emerald-500 animate-spin" />
+                <div className="text-center font-bold">
+                  <p className="text-xs text-slate-800">Scraping competitor SERP placements...</p>
+                  <p className="text-[10px] text-slate-400 mt-1">Analyzing average headings structure & link densities</p>
                 </div>
               </div>
+            )}
 
-              <div className="space-y-2">
-                <h5 className="text-xs font-black text-slate-800 uppercase tracking-tight">AI Generated Outline Architecture:</h5>
-                <ul className="space-y-1.5">
-                  {playgroundResult.suggestedOutlines.map((out: string, idx: number) => (
-                    <li key={idx} className="flex items-start text-xs text-slate-600 gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{out}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Sandbox Result */}
+            {playgroundResult && (
+              <div className="p-5 bg-white rounded-2xl border border-emerald-100 text-left max-w-2xl mx-auto shadow-3xs space-y-3.5 animate-fade-in">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-slate-100 gap-2">
+                  <div>
+                    <span className="text-[9px] font-mono text-slate-400 block uppercase">Sandbox Concept</span>
+                    <h4 className="font-extrabold text-slate-900 text-xs">"{playgroundResult.keyword}"</h4>
+                  </div>
+                  <div className="bg-emerald-50 border border-emerald-100/60 text-emerald-800 px-2.5 py-0.5 rounded-lg text-[10px] font-black self-start">
+                    Seo potential: {playgroundResult.seoPotential}%
+                  </div>
+                </div>
 
-              <div className="pt-3 border-t border-slate-150 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <span className="text-slate-500 font-medium">Topical Hub: <strong>{playgroundResult.topicCluster}</strong></span>
-                <button
-                  type="button"
-                  onClick={onLaunchApp}
-                  className="px-4.5 py-2 bg-slate-900 text-white font-extrabold text-xs rounded-xl hover:bg-emerald-600 transition-colors cursor-pointer text-center"
-                >
-                  Create Article Draft on Platform
-                </button>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-[#faf8f9] p-2.5 rounded-xl border border-slate-100">
+                    <span className="text-[9px] text-slate-400 font-mono block uppercase">Search Volume</span>
+                    <p className="text-xs font-black text-emerald-800 mt-0.5">{playgroundResult.volume} queries/mo</p>
+                  </div>
+                  <div className="bg-[#faf8f9] p-2.5 rounded-xl border border-slate-100">
+                    <span className="text-[9px] text-slate-400 font-mono block uppercase">Keyword KD</span>
+                    <p className="text-xs font-black text-rose-600 mt-0.5">{playgroundResult.difficulty} / 100</p>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <h5 className="text-[9px] font-black text-slate-400 uppercase tracking-wider">AI Sandbox Recommended Heading Outlines:</h5>
+                  <ul className="space-y-1">
+                    {playgroundResult.suggestedOutlines.map((out: string, idx: number) => (
+                      <li key={idx} className="flex items-start text-xs text-slate-600 gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{out}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-500 font-medium text-[11px]">Recommended Niche Hub: <strong>{playgroundResult.topicCluster}</strong></span>
+                  <button
+                    type="button"
+                    onClick={onLaunchApp}
+                    className="px-3.5 py-1.5 bg-slate-900 hover:bg-emerald-600 text-white font-extrabold text-[10px] rounded-lg transition-all cursor-pointer text-center"
+                  >
+                    Load Sandbox Into App
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
         </div>
       </section>
@@ -713,6 +912,119 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
               <div className="bg-emerald-50 p-3 rounded-2xl border border-emerald-100 flex items-center justify-between text-xs font-bold text-emerald-900">
                 <span>Auto tracking: Active</span>
                 <span className="h-2 w-2 rounded-full bg-emerald-555 bg-emerald-500 animate-ping" />
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* EXQUISITE SEO PUBLICATIONS / BLOG FEED SECTION */}
+      <section id="blog" className="py-20 bg-[#faf8f9] border-t border-emerald-100/40 relative z-10 scroll-mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-xl mx-auto space-y-3 mb-16 font-sans">
+            <span className="text-[10px] text-emerald-600 uppercase font-black tracking-widest bg-emerald-50 p-1.5 px-3 rounded-full">
+              SEO Intel Hub
+            </span>
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight leading-none">
+              The Programmatic SEO Blog
+            </h2>
+            <p className="text-xs font-semibold text-slate-500">
+              Insightful strategic frameworks to outrank competitors on autopilot.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            
+            {/* Post 1 */}
+            <div className="bg-white rounded-3xl border border-slate-150 overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-350 group">
+              <div>
+                <div className="h-44 overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=400&auto=format&fit=crop" alt="Programmatic SEO Machine" className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" referrerPolicy="no-referrer" />
+                  <span className="absolute top-4 left-4 bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg">Case Study</span>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono mb-2">
+                    <Calendar className="h-3 w-3 text-slate-400" />
+                    <span>May 28, 2026</span>
+                    <span>•</span>
+                    <span>7 min read</span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2 leading-snug">
+                    Programmatic SEO: How to Safely Build a 10k Organic Traffic Engine
+                  </h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Learn the exact templates and linking guidelines we used to index 450 authority nodes and build topical trust within competitive niches.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <button onClick={onLaunchApp} className="text-xs font-black text-slate-900 hover:text-emerald-600 flex items-center gap-1 cursor-pointer bg-transparent border-none">
+                  <span>Read Article</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Post 2 */}
+            <div className="bg-white rounded-3xl border border-slate-150 overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-350 group">
+              <div>
+                <div className="h-44 overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&auto=format&fit=crop" alt="Internal Linking Map" className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" referrerPolicy="no-referrer" />
+                  <span className="absolute top-4 left-4 bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg">SEO Strategy</span>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono mb-2">
+                    <Calendar className="h-3 w-3 text-slate-400" />
+                    <span>May 15, 2026</span>
+                    <span>•</span>
+                    <span>5 min read</span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2 leading-snug">
+                    The Perfect Internal Linking Map According to Today's Search Crawlers
+                  </h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    An in-depth teardown of how context silos distribute page rank to relevant product categories while cutting down on wasted crawl budgets.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <button onClick={onLaunchApp} className="text-xs font-black text-slate-900 hover:text-emerald-600 flex items-center gap-1 cursor-pointer bg-transparent border-none">
+                  <span>Read Article</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Post 3 */}
+            <div className="bg-white rounded-3xl border border-slate-150 overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-350 group">
+              <div>
+                <div className="h-44 overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?q=80&w=400&auto=format&fit=crop" alt="CMS Automation" className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" referrerPolicy="no-referrer" />
+                  <span className="absolute top-4 left-4 bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg font-mono">Automation</span>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono mb-2">
+                    <Calendar className="h-3 w-3 text-slate-400" />
+                    <span>May 02, 2026</span>
+                    <span>•</span>
+                    <span>8 min read</span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2 leading-snug">
+                    Framer vs WordPress vs Next.js: Choosing Your Content Pipeline CMS
+                  </h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Analyzing page rendering fast speeds and automated programmatic APIs. Explore how choosing the ideal hosting layer impacts organic indexation.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <button onClick={onLaunchApp} className="text-xs font-black text-slate-900 hover:text-emerald-600 flex items-center gap-1 cursor-pointer bg-transparent border-none">
+                  <span>Read Article</span>
+                  <ChevronRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                </button>
               </div>
             </div>
 

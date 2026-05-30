@@ -15,7 +15,8 @@ import {
   Zap,
   CheckCircle2,
   Terminal,
-  ExternalLink
+  ExternalLink,
+  Settings
 } from 'lucide-react';
 
 interface BrandIdentityCenterProps {
