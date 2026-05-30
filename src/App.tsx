@@ -5661,7 +5661,7 @@ export default function App() {
               <AiToolsBuilder 
                 onBackToLanding={() => setViewMode('landing')}
                 projects={projects}
-                selectedProjectId={selectedProject?.id || 'p-1'}
+                selectedProjectId={selectedProjectId}
                 activePlan={activePlan}
               />
             </div>
