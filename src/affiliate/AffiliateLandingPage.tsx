@@ -111,7 +111,7 @@ export default function AffiliateLandingPage({
 
         <div className="max-w-5xl mx-auto text-center relative z-10 space-y-6">
           <div className="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-            <Award className="h-3.5 w-3.5" /> RankSyncer.co Partner Network
+            <Award className="h-3.5 w-3.5" /> RankSyncer Partner Network
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight max-w-3xl mx-auto">

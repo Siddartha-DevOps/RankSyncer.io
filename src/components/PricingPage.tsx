@@ -533,7 +533,7 @@ export default function PricingPage({ onBackToLanding, onLaunchApp, onIntegratio
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row justify-between text-[11px] text-slate-500 gap-4 text-center">
-          <p>© 2026 RankSyncer.co. All rights reserved. Platform seeded by RankSyncer state manager.</p>
+          <p>© 2026 RankSyncer. All rights reserved. Platform seeded by RankSyncer state manager.</p>
           <div className="flex justify-center space-x-4">
             <button onClick={onBackToLanding} className="hover:underline hover:text-white cursor-pointer bg-transparent border-none">Terms of Service</button>
             <span>•</span>

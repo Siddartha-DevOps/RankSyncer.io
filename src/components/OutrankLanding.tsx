@@ -384,7 +384,7 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
                   <span className="text-rose-500 font-bold">Pos #1</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-805 font-bold">2. RankSyncer.co (You)</span>
+                  <span className="text-slate-805 font-bold">2. RankSyncer (You)</span>
                   <span className="text-emerald-600 font-extrabold">Outranking +4</span>
                 </div>
                 <p className="text-[9px] text-slate-400 text-center mt-1 pt-1 border-t border-slate-100">Click to run instant SERP outrank audit scan</p>
@@ -1153,7 +1153,7 @@ export default function OutrankLanding({ onLaunchApp, projectsCount, onPricingCl
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row justify-between text-[11px] text-slate-500 gap-4 text-center">
-          <p>© 2026 RankSyncer.co. All rights reserved. Platform seeded by RankSyncer state manager.</p>
+          <p>© 2026 RankSyncer. All rights reserved. Platform seeded by RankSyncer state manager.</p>
           <div className="flex justify-center space-x-4">
             <a href="#how-it-works" className="hover:underline">Terms of Service</a>
             <span>•</span>

@@ -63,11 +63,6 @@ export default function RankSyncerLogo({ theme = 'dark', className = "flex items
             >
               Syncer
             </span>
-            <span 
-              className="text-xs font-black tracking-tighter ml-0.5 text-slate-600"
-            >
-              .co
-            </span>
           </div>
           
           <p 

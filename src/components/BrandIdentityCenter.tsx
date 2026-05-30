@@ -255,7 +255,7 @@ export default function BrandIdentityCenter({ currentTheme, onChangeTheme }: Bra
             </div>
             
             <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-none mt-2.5">
-              RankSyncer.co <span className="text-[#4ade80]">Brand Identity</span>
+              RankSyncer <span className="text-[#4ade80]">Brand Identity</span>
             </h1>
             <p className="text-slate-400 text-sm mt-1.5 max-w-xl">
               Official technical assets, vector SVG layouts, live color system token guides, and high-contrast dark dashboard styling guidelines.

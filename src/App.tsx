@@ -2094,7 +2094,7 @@ export default function App() {
             
             <h4 className="font-extrabold text-sm mb-1 tracking-tight">Sync Speed & Autopilot</h4>
             <p className="text-orange-50/90 text-[11px] mb-4 leading-relaxed">
-              If enabled, RankSyncer.co autonomously publishes targeted content when keyword position drops occur.
+              If enabled, RankSyncer autonomously publishes targeted content when keyword position drops occur.
             </p>
 
             <button 
@@ -4944,7 +4944,7 @@ export default function App() {
                         <span className={`h-2 w-2 rounded-full ${currentUser ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]' : 'bg-slate-450'}`} />
                         {currentUser ? 'Continuous Relational Database persistence: Active' : 'Relational Sync Engine: Offline Sandbox'}
                       </span>
-                      <h3 className="text-lg font-black tracking-tight font-sans text-white">RankSyncer.co Relational Persistence</h3>
+                      <h3 className="text-lg font-black tracking-tight font-sans text-white">RankSyncer Relational Persistence</h3>
                       <p className="text-slate-350 text-xs max-w-xl leading-relaxed mt-1">
                         Continuous multi-tenant cloud storage protecting credentials, site domain portfolios, dynamic briefs, and historical crawler logs in Google Firestore. Protects project workspace across tabs and systems.
                       </p>
