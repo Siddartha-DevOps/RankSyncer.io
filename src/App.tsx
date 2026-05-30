@@ -167,7 +167,7 @@ export default function App() {
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('rs_theme');
-    return (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    return (saved === 'light' || saved === 'dark') ? saved : 'light';
   });
 
   useEffect(() => {
@@ -1929,19 +1929,11 @@ export default function App() {
   return (
     <div 
       id="ranksyncer-app" 
-      className={`min-h-screen flex flex-col font-sans transition-all duration-300 selection:bg-emerald-500/20 selection:text-emerald-300 ${
-        theme === 'dark' 
-          ? 'bg-[#050d0a] text-slate-100' 
-          : 'bg-[#faf8f9] text-slate-850'
-      }`}
+      className="min-h-screen flex flex-col font-sans transition-all duration-300 selection:bg-orange-500/20 selection:text-orange-950 bg-white text-black"
     >
       
       {/* Dynamic Header */}
-      <header id="app-header" className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all ${
-        theme === 'dark'
-          ? 'bg-[#050d0a]/90 border-[#14271f] text-slate-200 shadow-[0_4px_30px_rgba(74,222,128,0.01)]'
-          : 'bg-[#faf8f9]/90 border-emerald-100 text-slate-800 shadow-xs'
-      }`}>
+      <header id="app-header" className="sticky top-0 z-40 border-b backdrop-blur-md transition-all bg-white border-slate-200 text-black shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 font-sans">
           
           {/* Brand Logo and Sub with White-Label Overrides */}
@@ -1985,26 +1977,22 @@ export default function App() {
           </nav>
 
           {/* Project Scoped Selector */}
-          <div className={`flex items-center space-x-2 p-1.5 rounded-xl border transition-all ${
-            theme === 'dark' ? 'bg-[#0c1612] border-[#14271f]' : 'bg-slate-100 border-slate-200'
-          }`}>
-            <span className={`text-xs px-2 font-semibold ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Active Website:</span>
+          <div className="flex items-center space-x-2 p-1.5 rounded-xl border transition-all bg-white border-slate-200">
+            <span className="text-xs px-2 font-semibold text-slate-600">Active Website:</span>
             <select 
-              className={`text-xs font-bold border-none rounded-lg focus:ring-1 focus:ring-emerald-500 px-3 py-1 outline-none min-w-[160px] cursor-pointer ${
-                theme === 'dark' ? 'bg-[#050d0a] text-white' : 'bg-white text-slate-800'
-              }`}
+              className="text-xs font-bold border border-slate-200 rounded-lg focus:ring-1 focus:ring-orange-500 px-3 py-1 outline-none min-w-[160px] cursor-pointer bg-white text-slate-800"
               value={selectedProjectId || ''}
               onChange={(e) => setSelectedProjectId(e.target.value)}
             >
               {projects.map(p => (
-                <option key={p.id} value={p.id} className={theme === 'dark' ? 'bg-[#0c1612] text-white' : 'bg-white text-slate-800'}>
+                <option key={p.id} value={p.id} className="bg-white text-slate-800">
                   {p.domain}
                 </option>
               ))}
             </select>
             <button 
               onClick={() => setShowAddProject(true)}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white p-1 rounded-lg transition-all cursor-pointer"
+              className="bg-orange-500 hover:bg-orange-600 text-white p-1 rounded-lg transition-all cursor-pointer"
               title="Add New Project"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -2013,19 +2001,17 @@ export default function App() {
 
           {/* Quick Stats Summary Header strip and back button */}
           <div className="flex items-center space-x-4 self-end md:self-auto">
-            <div className={`hidden lg:flex space-x-3 px-3.5 py-1.5 rounded-xl border transition-all ${
-              theme === 'dark' ? 'bg-[#0c1612] border-[#14271f] text-slate-350' : 'bg-slate-100 border-slate-200 text-slate-700'
-            }`}>
+            <div className="hidden lg:flex space-x-3 px-3.5 py-1.5 rounded-xl border bg-white border-slate-200 text-slate-700">
               <div className="text-center font-mono text-[10px]">
                 <p className="text-slate-400 uppercase text-[8px] font-bold">Avg Pos</p>
-                <p className="font-bold text-[#4ade80]">#{avgPositionAll}</p>
+                <p className="font-bold text-orange-500">#{avgPositionAll}</p>
               </div>
-              <span className={theme === 'dark' ? 'text-[#14271f]' : 'text-slate-300'}>|</span>
+              <span className="text-slate-300">|</span>
               <div className="text-center font-mono text-[10px]">
                 <p className="text-slate-400 uppercase text-[8px] font-bold">Monthly Traffic</p>
-                <p className={`font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-850'}`}>{totalOrganicTrafficAll.toLocaleString()}</p>
+                <p className="font-bold text-slate-900">{totalOrganicTrafficAll.toLocaleString()}</p>
               </div>
-              <span className={theme === 'dark' ? 'text-[#14271f]' : 'text-slate-300'}>|</span>
+              <span className="text-slate-300">|</span>
               <div className="text-center font-mono text-[10px]">
                 <p className="text-slate-400 uppercase text-[8px] font-bold">Visibility index</p>
                 <p className="font-bold text-emerald-600">{avgVisibilityAll}%</p>
@@ -2034,9 +2020,7 @@ export default function App() {
 
             <button 
               onClick={() => setViewMode('landing')}
-              className={`font-black text-xs px-3.5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center shadow-xs ${
-                theme === 'dark' ? 'bg-white text-slate-950 hover:bg-[#4ade80]' : 'bg-slate-900 text-white hover:bg-emerald-650'
-              }`}
+              className="font-black text-xs px-3.5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center shadow-xs bg-orange-500 text-white hover:bg-orange-600"
               title="Return to the Outrank landing page"
             >
               Back to Landing
@@ -2048,11 +2032,7 @@ export default function App() {
       {/* Top Right Utility Bar */}
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-30 h-0">
         <div className="absolute right-4 sm:right-6 lg:right-8 -top-3">
-          <div className={`flex items-center gap-2.5 px-3 py-1.5 rounded-full shadow-xs text-[10px] sm:text-xs font-sans border transition-all ${
-            theme === 'dark'
-              ? 'bg-[#0c1612]/95 border-[#14271f] text-slate-350 backdrop-blur-md'
-              : 'bg-white/95 border-emerald-100 text-slate-700 backdrop-blur-md shadow-sm'
-          }`}>
+          <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full shadow-xs text-[10px] sm:text-xs font-sans border bg-white border-slate-200 text-slate-700 backdrop-blur-md shadow-sm">
             <div className="flex items-center gap-1">
               <Link2 className="h-3 w-3 text-emerald-500" />
               <span>Integrations: <strong className="font-extrabold text-slate-900 dark:text-white">
@@ -2106,14 +2086,14 @@ export default function App() {
         <aside className="w-full md:w-64 shrink-0 flex flex-col gap-2">
           
           {/* Main Action Buttons */}
-          <div className="bg-gradient-to-br from-emerald-600 to-teal-850 p-4 rounded-2xl text-white shadow-xl shadow-emerald-500/10 mb-2">
+          <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-4 rounded-2xl text-white shadow-xl shadow-orange-500/10 mb-2">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-emerald-100">Autonomous Pilot</span>
-              <span className={`inline-flex h-2.5 w-2.5 rounded-full ${autonomousMode ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'}`} />
+              <span className="text-xs font-semibold text-orange-100">Autonomous Pilot</span>
+              <span className={`inline-flex h-2.5 w-2.5 rounded-full ${autonomousMode ? 'bg-white animate-ping' : 'bg-amber-300'}`} />
             </div>
             
             <h4 className="font-extrabold text-sm mb-1 tracking-tight">Sync Speed & Autopilot</h4>
-            <p className="text-emerald-50/90 text-[11px] mb-4 leading-relaxed">
+            <p className="text-orange-50/90 text-[11px] mb-4 leading-relaxed">
               If enabled, RankSyncer.co autonomously publishes targeted content when keyword position drops occur.
             </p>
 
@@ -2121,8 +2101,8 @@ export default function App() {
               onClick={() => setAutonomousMode(!autonomousMode)}
               className={`w-full py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md ${
                 autonomousMode 
-                  ? 'bg-teal-500 hover:bg-teal-650 text-white' 
-                  : 'bg-white hover:bg-[#faf8f9] text-emerald-950'
+                  ? 'bg-white text-orange-600' 
+                  : 'bg-orange-700 hover:bg-orange-800 text-white'
               }`}
             >
               <Zap className="h-3.5 w-3.5 fill-current" />
@@ -2131,12 +2111,8 @@ export default function App() {
           </div>
 
           {/* Main Tabs Segment */}
-          <div className={`rounded-2xl border p-2 shadow-xs space-y-1 transition-all ${
-            theme === 'dark' ? 'bg-[#0c1612]/90 border-[#14271f]' : 'bg-white border-slate-200'
-          }`}>
-            <span className={`text-[10px] uppercase font-bold px-3 pt-2 block tracking-wider ${
-              theme === 'dark' ? 'text-[#4ade80]/60' : 'text-slate-400'
-            }`}>Navigation</span>
+          <div className="rounded-2xl border p-2 shadow-xs space-y-1 transition-all bg-white border-slate-200">
+            <span className="text-[10px] uppercase font-bold px-3 pt-2 block tracking-wider text-slate-400">Navigation</span>
             
             {[
               { id: 'dashboard', label: 'SEO Dashboard', icon: Layers },
@@ -2165,12 +2141,12 @@ export default function App() {
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`w-full text-left font-bold text-sm px-3 py-2.5 rounded-xl transition-all flex items-center justify-between cursor-pointer ${
                     isActive 
-                      ? theme === 'dark' ? 'bg-emerald-500/10 text-[#4ade80] border border-emerald-500/15' : 'bg-emerald-50 text-emerald-800 shadow-2xs' 
-                      : theme === 'dark' ? 'text-slate-450 hover:bg-[#14271f]/60 hover:text-white' : 'text-slate-600 hover:bg-emerald-50/20 hover:text-slate-900'
+                      ? 'bg-orange-50 text-orange-600 border border-orange-500/15' 
+                      : 'text-slate-600 hover:bg-orange-50/20 hover:text-slate-900'
                   }`}
                 >
                   <div className="flex items-center space-x-2.5">
-                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-emerald-500' : 'text-slate-400'}`} />
+                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-orange-500' : 'text-slate-400'}`} />
                     <span>{tab.label}</span>
                   </div>
                   {tab.id === 'planner' && projectArticles.filter(a => a.status === 'Reviewing' || a.status === 'Ready').length > 0 && (
@@ -2190,16 +2166,12 @@ export default function App() {
 
           {/* Quick Simulation Help Banner */}
           {/* Continuity Persistence DB Sync Hub */}
-          <div className={`p-4 rounded-2xl border transition-all mt-2 ${
-            theme === 'dark' 
-              ? 'bg-[#0c1612] border-[#14271f] text-slate-300' 
-              : 'bg-slate-50 border-slate-200 text-slate-700'
-          }`}>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider block mb-1 text-emerald-500 font-mono flex items-center gap-1.5">
-              <span className={`h-2.5 w-2.5 rounded-full ${currentUser ? 'bg-emerald-400 animate-pulse shadow-[0_0_6px_#10b981]' : 'bg-amber-400'}`} />
+          <div className="p-4 rounded-2xl border transition-all mt-2 bg-slate-50 border-slate-200 text-slate-700">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider block mb-1 text-emerald-600 font-mono flex items-center gap-1.5">
+              <span className={`h-2.5 w-2.5 rounded-full ${currentUser ? 'bg-emerald-500 animate-pulse shadow-[0_0_6px_#10b981]' : 'bg-amber-400'}`} />
               {currentUser ? 'Database Sync Live' : 'Local Sandbox Mode'}
             </span>
-            <p className="text-[11px] leading-relaxed text-slate-400">
+            <p className="text-[11px] leading-relaxed text-slate-500">
               {currentUser 
                 ? `Continuous multi-tenant relational persistence is active. Protecting config history under tenant ${currentUser.email?.slice(0,12)}...`
                 : 'Project configurations, keywords trackers, and SEO logs are currently saved inside your local browser storage.'
@@ -2209,8 +2181,8 @@ export default function App() {
               onClick={() => setActiveTab('settings')}
               className={`mt-3 w-full py-1.5 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 currentUser
-                  ? 'bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700'
-                  : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs'
+                  ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                  : 'bg-orange-600 hover:bg-orange-700 text-white shadow-xs'
               }`}
             >
               <Database className="h-3.5 w-3.5" />

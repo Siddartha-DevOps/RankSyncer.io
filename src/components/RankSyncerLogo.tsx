@@ -16,7 +16,7 @@ export function RankSyncerIcon({ className = "h-9 w-9" }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Premium rounded squircle block background exactly like the logo reference */}
-      <rect width="64" height="64" rx="16" fill="#22c55e" />
+      <rect width="64" height="64" rx="16" fill="#f97316" />
       
       {/* 3 Ascending ranking bars (increasing keyword heights) with elegant rounded tops */}
       <rect x="20" y="38" width="5" height="10" rx="1.5" fill="#ffffff" />
@@ -54,30 +54,24 @@ export default function RankSyncerLogo({ theme = 'dark', className = "flex items
         <div className="flex flex-col text-left">
           <div className="flex items-baseline space-x-0.5 font-sans">
             <span 
-              className={`text-lg font-black tracking-tight leading-none ${
-                theme === 'dark' ? 'text-white' : 'text-slate-900'
-              }`}
+              className="text-lg font-black tracking-tight leading-none text-black"
             >
               Rank
             </span>
             <span 
-              className="text-lg font-black tracking-tight leading-none text-[#22c55e]"
+              className="text-lg font-black tracking-tight leading-none text-[#f97316]"
             >
               Syncer
             </span>
             <span 
-              className={`text-xs font-black tracking-tighter ml-0.5 ${
-                theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
-              }`}
+              className="text-xs font-black tracking-tighter ml-0.5 text-slate-600"
             >
               .co
             </span>
           </div>
           
           <p 
-            className={`text-[9px] font-bold tracking-tight uppercase leading-none mt-0.5 ${
-              theme === 'dark' ? 'text-slate-500' : 'text-slate-400'
-            }`}
+            className="text-[9px] font-bold tracking-tight uppercase leading-none mt-0.5 text-slate-500"
           >
             SEO Autopilot Engine
           </p>
