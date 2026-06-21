@@ -14,7 +14,7 @@ import {
   Compass
 } from 'lucide-react';
 import { Article } from '../types';
-import { getSecondaryKeywords, getCompetitorPages, getSerpQuestions } from '../data/mockData';
+import { getSecondaryKeywords, getCompetitorPages, getSerpQuestions } from '../data/initialState';
 import { parseMarkdownStructure, evaluateSeoMetrics } from '../utils/seoAnalyzer';
 
 function countOccurrences(text: string, substring: string): number {
@@ -39,9 +39,14 @@ export default function EditorSidebar({ article, onAppendText, onAIOptimize }: E
   const metrics = parseMarkdownStructure(article.content);
   const scoreDetails = evaluateSeoMetrics(article, secondaryList);
 
-  // Compute averages for competitors
-  const avgCompetitorWordCount = Math.round(competitors.reduce((acc, c) => acc + c.wordCount, 0) / competitors.length);
-  const avgCompetitorHeadings = Math.round(competitors.reduce((acc, c) => acc + c.headingsCount, 0) / competitors.length);
+  // Compute averages for competitors (guard against an empty list — competitor
+  // benchmarks are only present once a live SERP provider is connected)
+  const avgCompetitorWordCount = competitors.length
+    ? Math.round(competitors.reduce((acc, c) => acc + c.wordCount, 0) / competitors.length)
+    : 0;
+  const avgCompetitorHeadings = competitors.length
+    ? Math.round(competitors.reduce((acc, c) => acc + c.headingsCount, 0) / competitors.length)
+    : 0;
 
   return (
     <div className="space-y-6">
@@ -275,6 +280,11 @@ export default function EditorSidebar({ article, onAppendText, onAIOptimize }: E
                 <h5 className="text-xs font-black uppercase text-slate-400 tracking-wider mb-2.5">Serp Page 1 Competitor Profiles</h5>
                 
                 <div className="space-y-2.5">
+                  {competitors.length === 0 && (
+                    <div className="p-3 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-[11px] text-slate-500 leading-relaxed font-medium">
+                      No live SERP competitor data yet. Connect a keyword/SERP data provider in Integrations to populate page-1 competitor benchmarks for this keyword.
+                    </div>
+                  )}
                   {competitors.map((comp) => (
                     <div key={comp.rank} className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-between hover:bg-slate-100/50 transition-colors">
                       <div className="flex items-center justify-between">
@@ -320,6 +330,11 @@ export default function EditorSidebar({ article, onAppendText, onAIOptimize }: E
                 <h5 className="text-xs font-black uppercase text-slate-400 tracking-wider mb-2">People Also Ask (From SERP Scrapes)</h5>
                 
                 <div className="space-y-2">
+                  {questions.length === 0 && (
+                    <div className="p-3 bg-white rounded-2xl border border-dashed border-slate-200 text-[11px] text-slate-500 leading-relaxed font-medium">
+                      No "People Also Ask" data yet. Once a SERP provider is connected, real related questions will appear here for one-click outline building.
+                    </div>
+                  )}
                   {questions.map((q) => (
                     <button
                       key={q.id}

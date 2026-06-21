@@ -54,8 +54,8 @@ import {
   INITIAL_KEYWORDS, 
   INITIAL_ARTICLES, 
   INITIAL_LOGS,
-  getSecondaryKeywords 
-} from './data/mockData';
+  getSecondaryKeywords
+} from './data/initialState';
 import { evaluateSeoMetrics, parseMarkdownStructure } from './utils/seoAnalyzer';
 import EditorSidebar from './components/EditorSidebar';
 import DeveloperPlatformTab from './developer-platform/components/DeveloperPlatformTab';
@@ -191,8 +191,8 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_LOGS;
   });
   
-  // Selected project for scoped filtering (empty or id)
-  const [selectedProjectId, setSelectedProjectId] = useState<string>('p-1');
+  // Selected project for scoped filtering (empty until the user creates/loads a project)
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('');
 
   // Autonomous mode state
   const [autonomousMode, setAutonomousMode] = useState<boolean>(() => {
@@ -201,7 +201,7 @@ export default function App() {
   });
 
   // Editor-scoped state
-  const [activeArticleId, setActiveArticleId] = useState<string>('a-3');
+  const [activeArticleId, setActiveArticleId] = useState<string>('');
   const [editorSubTab, setEditorSubTab] = useState<'write' | 'images' | 'youtube' | 'multilingual' | 'rewrite' | 'watermark'>('write');
 
   // Planner sub-toggle state
@@ -411,7 +411,7 @@ export default function App() {
       };
       
       if (currentUser) {
-        fsSaveLog(successLog, selectedProjectId || 'p-1', currentUser.uid);
+        fsSaveLog(successLog, selectedProjectId, currentUser.uid);
       } else {
         setLogs(prev => [successLog, ...prev]);
       }
@@ -452,7 +452,7 @@ export default function App() {
       module: 'CMS_SYNC'
     };
     if (currentUser) {
-      fsSaveLog(newLog, selectedProjectId || 'p-1', currentUser.uid);
+      fsSaveLog(newLog, selectedProjectId, currentUser.uid);
     } else {
       setLogs(prev => [newLog, ...prev]);
     }
@@ -471,7 +471,7 @@ export default function App() {
       module: 'CMS_SYNC'
     };
     if (currentUser) {
-      fsSaveLog(newLog, selectedProjectId || 'p-1', currentUser.uid);
+      fsSaveLog(newLog, selectedProjectId, currentUser.uid);
     } else {
       setLogs(prev => [newLog, ...prev]);
     }
@@ -490,7 +490,7 @@ export default function App() {
       module: 'CMS_SYNC'
     };
     if (currentUser) {
-      fsSaveLog(newLog, selectedProjectId || 'p-1', currentUser.uid);
+      fsSaveLog(newLog, selectedProjectId, currentUser.uid);
     } else {
       setLogs(prev => [newLog, ...prev]);
     }
@@ -509,7 +509,7 @@ export default function App() {
       module: 'CMS_SYNC'
     };
     if (currentUser) {
-      fsSaveLog(newLog, selectedProjectId || 'p-1', currentUser.uid);
+      fsSaveLog(newLog, selectedProjectId, currentUser.uid);
     } else {
       setLogs(prev => [newLog, ...prev]);
     }
@@ -950,29 +950,15 @@ export default function App() {
     const unsubscribe = subscribeToUserProjects(
       currentUser.uid,
       (fsProjects) => {
-        if (fsProjects.length === 0) {
-          // Seed the Firebase Firestore DB with current local user sandbox data
-          console.log("Empty cloud space. Seeding default multi-tenant project portfolios...");
-          projects.forEach((proj) => {
-            fsSaveProject(proj, currentUser.uid);
-            
-            // Seed keywords
-            const assocKws = keywords.filter(k => k.projectId === proj.id);
-            assocKws.forEach(k => fsSaveKeyword(k, proj.id, currentUser.uid));
-            
-            // Seed articles
-            const assocArts = articles.filter(a => a.projectId === proj.id);
-            assocArts.forEach(a => fsSaveArticle(a, proj.id, currentUser.uid));
-            
-            // Seed crawler logs
-            const assocLogs = logs.filter(l => l.projectId === proj.id || (!l.projectId && proj.id === selectedProjectId));
-            assocLogs.forEach(l => fsSaveLog(l, proj.id, currentUser.uid));
-          });
-        } else {
-          setProjects(fsProjects);
-          if (!fsProjects.some(p => p.id === selectedProjectId)) {
-            setSelectedProjectId(fsProjects[0].id);
-          }
+        // Firestore is the source of truth for the authenticated user's
+        // projects. A new account legitimately starts with zero projects — no
+        // demo/fixture data is seeded. The user onboards by creating their
+        // first real project (handleCreateProject persists it to Firestore).
+        setProjects(fsProjects);
+        if (fsProjects.length > 0 && !fsProjects.some(p => p.id === selectedProjectId)) {
+          setSelectedProjectId(fsProjects[0].id);
+        } else if (fsProjects.length === 0 && selectedProjectId) {
+          setSelectedProjectId('');
         }
       },
       (error) => {
@@ -1239,41 +1225,22 @@ export default function App() {
       id: `p-${Date.now()}`,
       name: newProjectName,
       domain: cleanDomain,
-      visibilityIndex: 10.0,
-      avgPosition: 50.0,
-      organicTraffic: 100,
+      // Neutral starting metrics — these are populated by the first real crawl
+      // and live SERP data, not fabricated.
+      visibilityIndex: 0,
+      avgPosition: 0,
+      organicTraffic: 0,
       cmsPlatform: newProjectCms,
       crawlStatus: 'STALE',
       lastCrawledAt: null,
-      crawlHistory: [8, 10, 9, 11, 10, 10, 10],
+      crawlHistory: [],
       niche: newProjectNiche,
       country: newProjectCountry,
       language: newProjectLanguage
     };
 
-    // Seed some initial keywords for this domain
-    const seedKws: Keyword[] = [
-      {
-        id: `k-${Date.now()}-1`,
-        projectId: newProj.id,
-        term: `how to optimize ${newProj.name.toLowerCase()}`,
-        volume: 850,
-        difficulty: 12,
-        intent: 'Informational',
-        currentRank: 62,
-        previousRank: 80
-      },
-      {
-        id: `k-${Date.now()}-2`,
-        projectId: newProj.id,
-        term: `best guides for ${cleanDomain}`,
-        volume: 320,
-        difficulty: 5,
-        intent: 'Navigational',
-        currentRank: 14,
-        previousRank: 23
-      }
-    ];
+    // Real keywords are discovered server-side via /api/keywords/discover below.
+    // We intentionally do not fabricate placeholder keywords for the project.
 
     const bootLog: CrawlerLog = {
       id: `l-${Date.now()}-boot`,
@@ -1285,7 +1252,6 @@ export default function App() {
 
     if (currentUser) {
       fsSaveProject(newProj, currentUser.uid);
-      seedKws.forEach(k => fsSaveKeyword(k, newProj.id, currentUser.uid));
       fsSaveLog(bootLog, newProj.id, currentUser.uid);
 
       // Trigger asynchronous background keyword discovery & topical clustering on server side
@@ -1311,7 +1277,6 @@ export default function App() {
       });
     } else {
       setProjects(prev => [...prev, newProj]);
-      setKeywords(prev => [...prev, ...seedKws]);
       setLogs(prev => [bootLog, ...prev]);
     }
 
@@ -2194,6 +2159,32 @@ export default function App() {
 
         {/* Right Active View Slot */}
         <main className="flex-1 min-w-0">
+
+          {/* ========================================= */}
+          {/* ONBOARDING: no projects yet (project-scoped tabs) */}
+          {/* ========================================= */}
+          {projects.length === 0 && ['dashboard', 'keywords', 'planner', 'editor', 'crawler', 'brand', 'backlinks', 'authority', 'directory'].includes(activeTab) && (
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="max-w-md w-full bg-white p-10 rounded-3xl border border-slate-200 shadow-2xs text-center">
+                <div className="h-14 w-14 mx-auto mb-5 rounded-2xl bg-orange-50 flex items-center justify-center">
+                  <Folder className="h-7 w-7 text-orange-500" />
+                </div>
+                <h2 className="text-xl font-black text-slate-900 tracking-tight">Create your first project</h2>
+                <p className="text-slate-500 text-sm mt-2 leading-relaxed">
+                  {currentUser
+                    ? 'Add a website to start tracking keywords, running SEO audits, and publishing AI-generated content on autopilot.'
+                    : 'Sign in and add a website to start tracking keywords and publishing AI-generated content on autopilot.'}
+                </p>
+                <button
+                  onClick={() => setShowAddProject(true)}
+                  className="mt-6 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-xs transition-all cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Add your first website</span>
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* ========================================= */}
           {/* TAB: DASHBOARD VIEW */}
@@ -4744,8 +4735,8 @@ export default function App() {
                   </p>
                 </div>
                 
-                <button 
-                  onClick={() => setLogs(INITIAL_LOGS)}
+                <button
+                  onClick={() => setLogs([])}
                   className="bg-slate-200 outline-none hover:bg-slate-300 text-slate-800 px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   Clear Console Logs
