@@ -283,6 +283,9 @@ export async function fsDeleteArticle(projectId: string, articleId: string) {
 }
 
 export async function fsSaveLog(log: CrawlerLog, projectId: string, userId: string) {
+  // Guard against writing logs to a non-existent project (e.g. before the user
+  // has created their first project). Avoids orphaned docs under a fake id.
+  if (!projectId) return;
   const path = `projects/${projectId}/logs/${log.id}`;
   try {
     const payload = { ...log, ownerId: userId, projectId };
